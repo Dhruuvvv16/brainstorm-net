@@ -34,3 +34,21 @@ please provide a short summary of this website in markdown. \
 If it includes news or announcements, then summarize these too.\n\n"
     user_prompt += website.text
     return user_prompt
+
+def messages_for(website):
+    return [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": user_prompt_for(website)}
+    ]
+
+def summarize(url):
+    website = Website(url)
+    stream = openai.chat.completions.create(
+        model = "gpt-4o-mini",
+        messages = messages_for(website),
+        stream=True
+    )
+    result = ""
+    for chunk in stream:
+        result += chunk.choices[0].delta.content or ""
+        yield result
