@@ -53,3 +53,11 @@ def summarize(url):
     for chunk in stream:
         result += chunk.choices[0].delta.content or ""
         yield result
+
+view = gr.Interface(
+    fn=summarize,
+    inputs=[gr.Textbox(label="Link of Website:")],
+    outputs=[gr.Markdown(label="Response:")],
+    flagging_mode="never"
+)
+view.launch()
