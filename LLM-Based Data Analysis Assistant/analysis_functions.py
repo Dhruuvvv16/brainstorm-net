@@ -335,9 +335,6 @@ def extract_business_insights(df, target=None):
                 if range_gap > df[col].std() * 0.5:
                     insights.append(f"- {col}: strong class separation")
 
-    # -----------------------------
-    # 2. Detect Anomalies or Unusual Patterns
-    # -----------------------------
     insights.append("\nPatterns worth attention:")
 
     # Skewed columns
@@ -359,9 +356,6 @@ def extract_business_insights(df, target=None):
         if len(outliers) > 0.05 * len(df):
             insights.append(f"- {col} contains many outliers")
 
-    # -----------------------------
-    # 3. Executive-Style Summary
-    # -----------------------------
     insights.append("\nStakeholder-Friendly Insights Examples:")
 
     if target:
@@ -377,10 +371,7 @@ def extract_business_insights(df, target=None):
 
 def detect_data_issues(df, target=None):
     warnings = []
-
-    # ---------------------------------------------------
     # 1. Leakage Risk (features too correlated with target)
-    # ---------------------------------------------------
     if target and target in df.columns:
         if pd.api.types.is_numeric_dtype(df[target]):
             corr = df.corr()[target].abs().sort_values(ascending=False)
@@ -390,46 +381,33 @@ def detect_data_issues(df, target=None):
                 for col in leak_candidates:
                     warnings.append(f"   - {col} (corr > 0.90)")
         else:
-            # For classification target → check duplicates of target mapping
+            # For classification target - check duplicates of target mapping
             for col in df.columns:
                 if col != target and df[col].nunique() == df[target].nunique():
                     if df.groupby(col)[target].nunique().max() == 1:
                         warnings.append(f"⚠ Leakage: {col} perfectly maps to the target.")
 
-    # ---------------------------------------------------
     # 2. Overlapping Categories (near-duplicates)
-    # Example: "male", "Male", "MALE", "mAle"
-    # ---------------------------------------------------
     cat_cols = df.select_dtypes(include='object').columns
     for col in cat_cols:
         normalized = df[col].astype(str).str.lower().str.strip()
         if normalized.nunique() < df[col].nunique():
             warnings.append(f"⚠ Overlapping categories detected in {col} (case/spacing differences).")
 
-    # ---------------------------------------------------
     # 3. Sparse High-Cardinality Columns
-    # Example: ID-like columns or columns with too many unique values
-    # ---------------------------------------------------
     for col in df.columns:
         if df[col].nunique() > 0.5 * len(df):  # 50% unique = likely ID
             warnings.append(f"⚠ High-cardinality column: {col} (behaves like an ID).")
         elif df[col].nunique() > 100:
             warnings.append(f"⚠ Sparse column: {col} has {df[col].nunique()} unique values.")
 
-    # ---------------------------------------------------
     # 4. Units Mismatch (km vs meters, kg vs grams)
-    # No exact detecting possible → heuristic:
-    # Identify columns that differ by consistent magnitude (10x, 100x, 1000x)
-    # ---------------------------------------------------
     num_cols = df.select_dtypes(include='number').columns
     for col in num_cols:
         if df[col].max() > 10000 and df[col].median() < 100:  
             warnings.append(f"⚠ Possible unit mismatch in {col}: large max but small median (e.g., meters vs km).")
-
-    # ---------------------------------------------------
+    
     # 5. Wrong Time Zone / Datetime Inconsistency
-    # Example: timestamps out of logical range
-    # ---------------------------------------------------
     dt_cols = df.select_dtypes(include='datetime').columns
     for col in dt_cols:
         year_min = df[col].dt.year.min()
@@ -441,9 +419,7 @@ def detect_data_issues(df, target=None):
         if df[col].dt.tz is None:
             warnings.append(f"⚠ Datetime column {col} has no timezone — may cause merging errors.")
 
-    # ---------------------------------------------------
     # Final summary
-    # ---------------------------------------------------
     if not warnings:
         warnings.append("No major data issues detected.")
 
