@@ -76,3 +76,20 @@ void fill_matrix(Matrix *m, double value)
 }
 
 
+double random_uniform()
+{
+    return (double)rand() / RAND_MAX;
+}
+
+
+double random_normal()
+{
+    double u1 = random_uniform();
+    double u2 = random_uniform();
+
+    if (u1 < 1e-10)
+        u1 = 1e-10;
+
+    return sqrt(-2.0 * log(u1))
+           * cos(2.0 * M_PI * u2);
+}
