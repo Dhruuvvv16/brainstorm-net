@@ -93,3 +93,37 @@ double random_normal()
     return sqrt(-2.0 * log(u1))
            * cos(2.0 * M_PI * u2);
 }
+double sigmoid(double z)
+{
+    if (z > 500)
+        z = 500;
+
+    if (z < -500)
+        z = -500;
+
+    return 1.0 / (1.0 + exp(-z));
+}
+
+
+double relu(double z)
+{
+    return z > 0 ? z : 0;
+}
+
+
+double leaky_relu(double z)
+{
+    return z > 0 ? z : LEAKY_ALPHA * z;
+}
+
+
+double tanh_activation(double z)
+{
+    return tanh(z);
+}
+
+
+double linear(double z)
+{
+    return z;
+}
