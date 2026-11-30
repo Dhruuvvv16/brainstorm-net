@@ -127,3 +127,33 @@ double linear(double z)
 {
     return z;
 }
+double activation_derivative(
+    double z,
+    const char *activation
+)
+{
+    if (strcmp(activation, "sigmoid") == 0) {
+
+        double a = sigmoid(z);
+
+        return a * (1.0 - a);
+    }
+
+    if (strcmp(activation, "relu") == 0)
+        return z > 0 ? 1.0 : 0.0;
+
+    if (strcmp(activation, "leakyrelu") == 0)
+        return z > 0 ? 1.0 : LEAKY_ALPHA;
+
+    if (strcmp(activation, "tanh") == 0) {
+
+        double t = tanh(z);
+
+        return 1.0 - t * t;
+    }
+
+    if (strcmp(activation, "linear") == 0)
+        return 1.0;
+
+    return 1.0;
+}
