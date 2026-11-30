@@ -157,3 +157,98 @@ double activation_derivative(
 
     return 1.0;
 }
+void apply_activation(
+    Matrix *Z,
+    Matrix *A,
+    const char *activation
+)
+{
+
+    if (strcmp(activation, "softmax") == 0) {
+
+        for (int j = 0; j < Z->cols; j++) {
+
+            double max_value =
+                get_value(Z, 0, j);
+
+            for (int i = 1; i < Z->rows; i++) {
+
+                double value =
+                    get_value(Z, i, j);
+
+                if (value > max_value)
+                    max_value = value;
+            }
+
+            double sum = 0.0;
+
+            for (int i = 0; i < Z->rows; i++) {
+
+                double e =
+                    exp(
+                        get_value(Z, i, j)
+                        - max_value
+                    );
+
+                set_value(A, i, j, e);
+
+                sum += e;
+            }
+
+            for (int i = 0; i < Z->rows; i++) {
+
+                double value =
+                    get_value(A, i, j)
+                    / sum;
+
+                set_value(
+                    A,
+                    i,
+                    j,
+                    value
+                );
+            }
+        }
+
+        return;
+    }
+
+
+    for (int i = 0; i < Z->rows; i++) {
+
+        for (int j = 0; j < Z->cols; j++) {
+
+            double z =
+                get_value(Z, i, j);
+
+            double a;
+
+            if (strcmp(activation, "sigmoid") == 0)
+                a = sigmoid(z);
+
+            else if (strcmp(activation, "relu") == 0)
+                a = relu(z);
+
+            else if (strcmp(activation, "leakyrelu") == 0)
+                a = leaky_relu(z);
+
+            else if (strcmp(activation, "tanh") == 0)
+                a = tanh_activation(z);
+
+            else if (strcmp(activation, "linear") == 0)
+                a = linear(z);
+
+            else {
+                printf(
+                    "Unknown activation: %s\n",
+                    activation
+                );
+
+                exit(1);
+            }
+
+            set_value(A, i, j, a);
+        }
+    }
+}
+
