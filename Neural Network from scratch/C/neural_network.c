@@ -1,0 +1,78 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <math.h>
+#include <time.h>
+
+#define MAX_LINE 16384
+#define MAX_LAYERS 20
+#define MAX_ACTIVATION 32
+
+#define EPSILON 1e-8
+#define LEAKY_ALPHA 0.01
+typedef struct {
+    int rows;
+    int cols;
+    double *data;
+} Matrix;
+
+
+Matrix create_matrix(int rows, int cols)
+{
+    Matrix m;
+
+    m.rows = rows;
+    m.cols = cols;
+
+    m.data = (double *)calloc(
+        rows * cols,
+        sizeof(double)
+    );
+
+    if (m.data == NULL) {
+        printf("Memory allocation failed.\n");
+        exit(1);
+    }
+
+    return m;
+}
+
+
+void free_matrix(Matrix *m)
+{
+    if (m->data != NULL) {
+        free(m->data);
+        m->data = NULL;
+    }
+
+    m->rows = 0;
+    m->cols = 0;
+}
+
+
+double get_value(Matrix *m, int row, int col)
+{
+    return m->data[row * m->cols + col];
+}
+
+
+void set_value(
+    Matrix *m,
+    int row,
+    int col,
+    double value
+)
+{
+    m->data[row * m->cols + col] = value;
+}
+
+
+void fill_matrix(Matrix *m, double value)
+{
+    int size = m->rows * m->cols;
+
+    for (int i = 0; i < size; i++)
+        m->data[i] = value;
+}
+
+
