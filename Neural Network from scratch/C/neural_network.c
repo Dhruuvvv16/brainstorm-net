@@ -319,3 +319,30 @@ void add_bias(
         }
     }
 }
+typedef struct {
+
+    int L;
+
+    int *neurons;
+
+    char **activation;
+
+    double learning_rate;
+
+    int m;
+
+    Matrix *W;
+    Matrix *B;
+
+    Matrix *Z;
+    Matrix *A;
+
+    Matrix *VdW;
+    Matrix *VdB;
+
+    Matrix *SdW;
+    Matrix *SdB;
+
+    int t;
+
+} NeuralNetwork;
