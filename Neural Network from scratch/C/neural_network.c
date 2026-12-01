@@ -296,3 +296,26 @@ void matrix_multiply(
         }
     }
 }
+void add_bias(
+    Matrix *Z,
+    Matrix *B
+)
+{
+    for (int i = 0; i < Z->rows; i++) {
+
+        for (int j = 0; j < Z->cols; j++) {
+
+            double value =
+                get_value(Z, i, j)
+                +
+                get_value(B, i, 0);
+
+            set_value(
+                Z,
+                i,
+                j,
+                value
+            );
+        }
+    }
+}
