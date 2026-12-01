@@ -252,3 +252,47 @@ void apply_activation(
     }
 }
 
+void matrix_multiply(
+    Matrix *A,
+    Matrix *B,
+    Matrix *C
+)
+{
+    if (A->cols != B->rows) {
+
+        printf(
+            "Matrix multiplication error: "
+            "%d x %d cannot multiply %d x %d\n",
+            A->rows,
+            A->cols,
+            B->rows,
+            B->cols
+        );
+
+        exit(1);
+    }
+
+
+    for (int i = 0; i < A->rows; i++) {
+
+        for (int j = 0; j < B->cols; j++) {
+
+            double sum = 0.0;
+
+            for (int k = 0; k < A->cols; k++) {
+
+                sum +=
+                    get_value(A, i, k)
+                    *
+                    get_value(B, k, j);
+            }
+
+            set_value(
+                C,
+                i,
+                j,
+                sum
+            );
+        }
+    }
+}
