@@ -446,3 +446,24 @@ void initialize_network(
             (layers + 1)
             * sizeof(Matrix)
         );
+    for (int l = 1; l <= layers; l++) {
+
+        int current =
+            nn->neurons[l];
+
+        int previous =
+            nn->neurons[l - 1];
+
+
+        nn->W[l] =
+            create_matrix(
+                current,
+                previous
+            );
+
+        nn->B[l] =
+            create_matrix(
+                current,
+                1
+            );
+
