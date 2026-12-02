@@ -467,3 +467,81 @@ void initialize_network(
                 1
             );
 
+        double scale =
+            sqrt(2.0 / previous);
+
+
+        for (int i = 0;
+             i < current;
+             i++) {
+
+            for (int j = 0;
+                 j < previous;
+                 j++) {
+
+                set_value(
+                    &nn->W[l],
+                    i,
+                    j,
+                    random_normal()
+                    * scale
+                );
+            }
+        }
+
+
+        /*
+           Z and A
+        */
+
+        nn->Z[l] =
+            create_matrix(
+                current,
+                samples
+            );
+
+        nn->A[l] =
+            create_matrix(
+                current,
+                samples
+            );
+
+
+        /*
+           Adam
+        */
+
+        nn->VdW[l] =
+            create_matrix(
+                current,
+                previous
+            );
+
+        nn->VdB[l] =
+            create_matrix(
+                current,
+                1
+            );
+
+        nn->SdW[l] =
+            create_matrix(
+                current,
+                previous
+            );
+
+        nn->SdB[l] =
+            create_matrix(
+                current,
+                1
+            );
+    }
+
+
+    nn->A[0] =
+        create_matrix(
+            input_features,
+            samples
+        );
+}
+
+
