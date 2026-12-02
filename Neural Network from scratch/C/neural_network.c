@@ -365,3 +365,84 @@ void initialize_network(
 
     nn->t = 0;
 
+    nn->neurons =
+        (int *)malloc(
+            (layers + 1)
+            * sizeof(int)
+        );
+
+    nn->neurons[0] =
+        input_features;
+
+
+    for (int l = 1; l <= layers; l++)
+        nn->neurons[l] =
+            neurons[l];
+
+
+
+    nn->activation =
+        (char **)malloc(
+            (layers + 1)
+            * sizeof(char *)
+        );
+
+    for (int l = 1; l <= layers; l++) {
+
+        nn->activation[l] =
+            (char *)malloc(
+                MAX_ACTIVATION
+            );
+
+        strcpy(
+            nn->activation[l],
+            activations[l]
+        );
+    }
+    nn->W =
+        (Matrix *)malloc(
+            (layers + 1)
+            * sizeof(Matrix)
+        );
+
+    nn->B =
+        (Matrix *)malloc(
+            (layers + 1)
+            * sizeof(Matrix)
+        );
+
+    nn->Z =
+        (Matrix *)malloc(
+            (layers + 1)
+            * sizeof(Matrix)
+        );
+
+    nn->A =
+        (Matrix *)malloc(
+            (layers + 1)
+            * sizeof(Matrix)
+        );
+
+    nn->VdW =
+        (Matrix *)malloc(
+            (layers + 1)
+            * sizeof(Matrix)
+        );
+
+    nn->VdB =
+        (Matrix *)malloc(
+            (layers + 1)
+            * sizeof(Matrix)
+        );
+
+    nn->SdW =
+        (Matrix *)malloc(
+            (layers + 1)
+            * sizeof(Matrix)
+        );
+
+    nn->SdB =
+        (Matrix *)malloc(
+            (layers + 1)
+            * sizeof(Matrix)
+        );
