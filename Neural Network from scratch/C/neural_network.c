@@ -346,3 +346,22 @@ typedef struct {
     int t;
 
 } NeuralNetwork;
+void initialize_network(
+    NeuralNetwork *nn,
+    int input_features,
+    int layers,
+    int *neurons,
+    char **activations,
+    int samples,
+    double learning_rate
+)
+{
+    nn->L = layers;
+
+    nn->m = samples;
+
+    nn->learning_rate =
+        learning_rate;
+
+    nn->t = 0;
+
