@@ -545,3 +545,22 @@ void initialize_network(
 }
 
 
+void forward(
+    NeuralNetwork *nn,
+    Matrix *X
+)
+{
+    for (int i = 0; i < X->rows; i++) {
+
+        for (int j = 0; j < X->cols; j++) {
+
+            set_value(
+                &nn->A[0],
+                i,
+                j,
+                get_value(X, i, j)
+            );
+        }
+    }
+
+
