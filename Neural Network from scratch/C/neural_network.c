@@ -564,3 +564,64 @@ void forward(
     }
 
 
+    for (int l = 1;
+         l <= nn->L;
+         l++) {
+
+        matrix_multiply(
+            &nn->W[l],
+            &nn->A[l - 1],
+            &nn->Z[l]
+        );
+
+
+        add_bias(
+            &nn->Z[l],
+            &nn->B[l]
+        );
+
+
+        apply_activation(
+            &nn->Z[l],
+            &nn->A[l],
+            nn->activation[l]
+        );
+    }
+}
+
+
+/* ============================================================
+   BINARY CROSS ENTROPY
+   ============================================================ */
+
+double binary_cross_entropy(
+    Matrix *Y,
+    Matrix *A
+)
+{
+    double cost = 0.0;
+
+    for (int j = 0;
+         j < Y->cols;
+         j++) {
+
+        double y =
+            get_value(Y, 0, j);
+
+        double a =
+            get_value(A, 0, j);
+
+        cost +=
+            y * log(a + EPSILON)
+            +
+            (1.0 - y)
+            *
+            log(
+                1.0 - a
+                + EPSILON
+            );
+    }
+
+    return
+        -cost / Y->cols;
+}
