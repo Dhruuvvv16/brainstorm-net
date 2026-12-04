@@ -625,3 +625,13 @@ double binary_cross_entropy(
     return
         -cost / Y->cols;
 }
+
+double backward(
+    NeuralNetwork *nn,
+    Matrix *Y
+)
+{
+    int L = nn->L;
+    int m = nn->m;
+
+
