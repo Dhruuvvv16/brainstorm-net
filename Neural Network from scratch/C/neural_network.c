@@ -635,3 +635,33 @@ double backward(
     int m = nn->m;
 
 
+    double cost =
+        binary_cross_entropy(
+            Y,
+            &nn->A[L]
+        );
+
+    Matrix *dA =
+        (Matrix *)malloc(
+            (L + 1)
+            * sizeof(Matrix)
+        );
+
+    Matrix *dZ =
+        (Matrix *)malloc(
+            (L + 1)
+            * sizeof(Matrix)
+        );
+
+    Matrix *dW =
+        (Matrix *)malloc(
+            (L + 1)
+            * sizeof(Matrix)
+        );
+
+    Matrix *dB =
+        (Matrix *)malloc(
+            (L + 1)
+            * sizeof(Matrix)
+        );
+
