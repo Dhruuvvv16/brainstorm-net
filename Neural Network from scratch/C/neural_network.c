@@ -665,3 +665,31 @@ double backward(
             * sizeof(Matrix)
         );
 
+
+    for (int l = 1; l <= L; l++) {
+
+        dA[l] =
+            create_matrix(
+                nn->A[l].rows,
+                nn->A[l].cols
+            );
+
+        dZ[l] =
+            create_matrix(
+                nn->Z[l].rows,
+                nn->Z[l].cols
+            );
+
+        dW[l] =
+            create_matrix(
+                nn->W[l].rows,
+                nn->W[l].cols
+            );
+
+        dB[l] =
+            create_matrix(
+                nn->B[l].rows,
+                nn->B[l].cols
+            );
+    }
+
