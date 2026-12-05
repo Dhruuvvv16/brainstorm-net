@@ -693,3 +693,214 @@ double backward(
             );
     }
 
+    for (int j = 0;
+         j < m;
+         j++) {
+
+        double y =
+            get_value(Y, 0, j);
+
+        double a =
+            get_value(
+                &nn->A[L],
+                0,
+                j
+            );
+
+
+        double value =
+            -(
+                y / (a + EPSILON)
+                -
+                (1.0 - y)
+                /
+                (1.0 - a + EPSILON)
+            );
+
+
+        set_value(
+            &dA[L],
+            0,
+            j,
+            value
+        );
+    }
+
+
+    /*
+       Backpropagate
+    */
+
+    for (int l = L;
+         l >= 1;
+         l--) {
+
+
+        /*
+           dZ =
+           dA * activation derivative
+        */
+
+        for (int i = 0;
+             i < nn->Z[l].rows;
+             i++) {
+
+            for (int j = 0;
+                 j < m;
+                 j++) {
+
+                double derivative =
+                    activation_derivative(
+                        get_value(
+                            &nn->Z[l],
+                            i,
+                            j
+                        ),
+                        nn->activation[l]
+                    );
+
+
+                double value =
+                    get_value(
+                        &dA[l],
+                        i,
+                        j
+                    )
+                    *
+                    derivative;
+
+
+                set_value(
+                    &dZ[l],
+                    i,
+                    j,
+                    value
+                );
+            }
+        }
+
+
+        /*
+           dW =
+           (1/m) dZ @ A_previous.T
+        */
+
+        for (int i = 0;
+             i < nn->W[l].rows;
+             i++) {
+
+            for (int j = 0;
+                 j < nn->W[l].cols;
+                 j++) {
+
+                double sum = 0.0;
+
+
+                for (int k = 0;
+                     k < m;
+                     k++) {
+
+                    sum +=
+                        get_value(
+                            &dZ[l],
+                            i,
+                            k
+                        )
+                        *
+                        get_value(
+                            &nn->A[l - 1],
+                            j,
+                            k
+                        );
+                }
+
+
+                set_value(
+                    &dW[l],
+                    i,
+                    j,
+                    sum / m
+                );
+            }
+        }
+
+
+        /*
+           dB
+        */
+
+        for (int i = 0;
+             i < nn->B[l].rows;
+             i++) {
+
+            double sum = 0.0;
+
+            for (int j = 0;
+                 j < m;
+                 j++) {
+
+                sum +=
+                    get_value(
+                        &dZ[l],
+                        i,
+                        j
+                    );
+            }
+
+            set_value(
+                &dB[l],
+                i,
+                0,
+                sum / m
+            );
+        }
+
+
+        /*
+           dA(previous) =
+           W.T @ dZ
+        */
+
+        if (l > 1) {
+
+            for (int i = 0;
+                 i < nn->A[l - 1].rows;
+                 i++) {
+
+                for (int j = 0;
+                     j < m;
+                     j++) {
+
+                    double sum = 0.0;
+
+
+                    for (int k = 0;
+                         k < nn->W[l].rows;
+                         k++) {
+
+                        sum +=
+                            get_value(
+                                &nn->W[l],
+                                k,
+                                i
+                            )
+                            *
+                            get_value(
+                                &dZ[l],
+                                k,
+                                j
+                            );
+                    }
+
+
+                    set_value(
+                        &dA[l - 1],
+                        i,
+                        j,
+                        sum
+                    );
+                }
+            }
+        }
+    }
+
