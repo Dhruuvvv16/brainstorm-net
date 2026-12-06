@@ -1008,3 +1008,88 @@ double backward(
                     );
             }
         }
+
+
+        /*
+           Update B
+        */
+
+        for (int i = 0;
+             i < nn->B[l].rows;
+             i++) {
+
+            double gradient =
+                dB[l].data[i];
+
+
+            nn->VdB[l].data[i] =
+                beta1
+                *
+                nn->VdB[l].data[i]
+                +
+                (1.0 - beta1)
+                *
+                gradient;
+
+
+            nn->SdB[l].data[i] =
+                beta2
+                *
+                nn->SdB[l].data[i]
+                +
+                (1.0 - beta2)
+                *
+                gradient
+                *
+                gradient;
+
+
+            double v =
+                nn->VdB[l].data[i]
+                /
+                correction1;
+
+
+            double s =
+                nn->SdB[l].data[i]
+                /
+                correction2;
+
+
+            nn->B[l].data[i]
+                -=
+                nn->learning_rate
+                *
+                v
+                /
+                (
+                    sqrt(s)
+                    + EPSILON
+                );
+        }
+    }
+
+
+    /*
+       Free gradients
+    */
+
+    for (int l = 1;
+         l <= L;
+         l++) {
+
+        free_matrix(&dA[l]);
+        free_matrix(&dZ[l]);
+        free_matrix(&dW[l]);
+        free_matrix(&dB[l]);
+    }
+
+
+    free(dA);
+    free(dZ);
+    free(dW);
+    free(dB);
+
+
+    return cost;
+}
