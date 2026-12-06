@@ -904,3 +904,107 @@ double backward(
         }
     }
 
+
+    double beta1 = 0.9;
+    double beta2 = 0.999;
+
+    nn->t++;
+
+
+    double correction1 =
+        1.0 -
+        pow(beta1, nn->t);
+
+    double correction2 =
+        1.0 -
+        pow(beta2, nn->t);
+
+
+    for (int l = 1;
+         l <= L;
+         l++) {
+
+
+        /*
+           Update W
+        */
+
+        for (int i = 0;
+             i < nn->W[l].rows;
+             i++) {
+
+            for (int j = 0;
+                 j < nn->W[l].cols;
+                 j++) {
+
+                int index =
+                    i * nn->W[l].cols
+                    + j;
+
+
+                double gradient =
+                    dW[l].data[index];
+
+
+                /*
+                   First moment
+                */
+
+                nn->VdW[l].data[index] =
+                    beta1
+                    *
+                    nn->VdW[l].data[index]
+                    +
+                    (1.0 - beta1)
+                    *
+                    gradient;
+
+
+                /*
+                   Second moment
+                */
+
+                nn->SdW[l].data[index] =
+                    beta2
+                    *
+                    nn->SdW[l].data[index]
+                    +
+                    (1.0 - beta2)
+                    *
+                    gradient
+                    *
+                    gradient;
+
+
+                /*
+                   Bias correction
+                */
+
+                double v =
+                    nn->VdW[l].data[index]
+                    /
+                    correction1;
+
+
+                double s =
+                    nn->SdW[l].data[index]
+                    /
+                    correction2;
+
+
+                /*
+                   Adam update
+                */
+
+                nn->W[l].data[index]
+                    -=
+                    nn->learning_rate
+                    *
+                    v
+                    /
+                    (
+                        sqrt(s)
+                        + EPSILON
+                    );
+            }
+        }
