@@ -1093,3 +1093,18 @@ double backward(
 
     return cost;
 }
+int count_columns(char *line)
+{
+    int count = 1;
+
+    for (int i = 0;
+         line[i] != '\0';
+         i++) {
+
+        if (line[i] == ',')
+            count++;
+    }
+
+    return count;
+}
+
