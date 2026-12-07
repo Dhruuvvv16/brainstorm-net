@@ -1108,3 +1108,33 @@ int count_columns(char *line)
     return count;
 }
 
+
+int count_rows(FILE *file)
+{
+    char line[MAX_LINE];
+
+    int rows = 0;
+
+
+    fgets(
+        line,
+        MAX_LINE,
+        file
+    );
+
+
+    while (
+        fgets(
+            line,
+            MAX_LINE,
+            file
+        ) != NULL
+    ) {
+
+        if (strlen(line) > 1)
+            rows++;
+    }
+
+
+    return rows;
+}
