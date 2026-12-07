@@ -1138,3 +1138,179 @@ int count_rows(FILE *file)
 
     return rows;
 }
+int load_csv(
+    const char *filename,
+    Matrix *X,
+    Matrix *Y,
+    int *samples,
+    int *features
+)
+{
+    FILE *file =
+        fopen(
+            filename,
+            "r"
+        );
+
+
+    if (file == NULL) {
+
+        printf(
+            "Could not open file: %s\n",
+            filename
+        );
+
+        return 0;
+    }
+
+
+    char line[MAX_LINE];
+
+    if (
+        fgets(
+            line,
+            MAX_LINE,
+            file
+        ) == NULL
+    ) {
+
+        printf("CSV is empty.\n");
+
+        fclose(file);
+
+        return 0;
+    }
+
+
+    int columns =
+        count_columns(line);
+
+
+    *features =
+        columns - 1;
+
+
+
+    *samples = 0;
+
+
+    while (
+        fgets(
+            line,
+            MAX_LINE,
+            file
+        ) != NULL
+    ) {
+
+        if (strlen(line) > 1)
+            (*samples)++;
+    }
+
+
+    rewind(file);
+
+
+    fgets(
+        line,
+        MAX_LINE,
+        file
+    );
+    *X =
+        create_matrix(
+            *features,
+            *samples
+        );
+
+
+    *Y =
+        create_matrix(
+            1,
+            *samples
+        );
+
+
+    int row = 0;
+
+
+    while (
+        fgets(
+            line,
+            MAX_LINE,
+            file
+        ) != NULL
+    ) {
+
+        if (strlen(line) <= 1)
+            continue;
+
+        line[
+            strcspn(
+                line,
+                "\r\n"
+            )
+        ] = '\0';
+
+
+        char *token =
+            strtok(
+                line,
+                ","
+            );
+
+
+        int column = 0;
+
+
+        while (
+            token != NULL
+        ) {
+
+            double value =
+                atof(token);
+
+
+            if (
+                column
+                <
+                *features
+            ) {
+
+                set_value(
+                    X,
+                    column,
+                    row,
+                    value
+                );
+            }
+
+            else {
+
+                set_value(
+                    Y,
+                    0,
+                    row,
+                    value
+                );
+            }
+
+
+            column++;
+
+
+            token =
+                strtok(
+                    NULL,
+                    ","
+                );
+        }
+
+
+        row++;
+    }
+
+
+    fclose(file);
+
+    return 1;
+}
+
