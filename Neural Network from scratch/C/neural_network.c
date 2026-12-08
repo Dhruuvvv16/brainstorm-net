@@ -1710,3 +1710,8 @@ void predict(
         );
     }
 
+
+    free_matrix(&A);
+}
+
+
