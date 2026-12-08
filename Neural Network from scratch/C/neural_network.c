@@ -1605,3 +1605,20 @@ void split_data(
     }
 }
 
+
+void predict(
+    NeuralNetwork *nn,
+    Matrix *X,
+    Matrix *prediction
+)
+{
+    int samples =
+        X->cols;
+
+
+    Matrix A =
+        create_matrix(
+            X->rows,
+            samples
+        );
+
