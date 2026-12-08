@@ -1314,3 +1314,92 @@ int load_csv(
     return 1;
 }
 
+
+void normalize(
+    Matrix *X
+)
+{
+    for (int i = 0;
+         i < X->rows;
+         i++) {
+
+        double mean = 0.0;
+
+        for (int j = 0;
+             j < X->cols;
+             j++) {
+
+            mean +=
+                get_value(
+                    X,
+                    i,
+                    j
+                );
+        }
+
+
+        mean /=
+            X->cols;
+
+
+        double variance = 0.0;
+
+
+        for (int j = 0;
+             j < X->cols;
+             j++) {
+
+            double diff =
+                get_value(
+                    X,
+                    i,
+                    j
+                )
+                -
+                mean;
+
+
+            variance +=
+                diff * diff;
+        }
+
+
+        variance /=
+            X->cols;
+
+
+        double std =
+            sqrt(variance);
+
+
+
+        if (std < 1e-12)
+            std = 1.0;
+
+
+        for (int j = 0;
+             j < X->cols;
+             j++) {
+
+            double value =
+                get_value(
+                    X,
+                    i,
+                    j
+                );
+
+
+            value =
+                (value - mean)
+                / std;
+
+
+            set_value(
+                X,
+                i,
+                j,
+                value
+            );
+        }
+    }
+}
