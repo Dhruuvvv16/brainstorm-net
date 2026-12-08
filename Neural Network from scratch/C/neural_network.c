@@ -1622,3 +1622,91 @@ void predict(
             samples
         );
 
+    for (int i = 0;
+         i < X->rows;
+         i++) {
+
+        for (int j = 0;
+             j < X->cols;
+             j++) {
+
+            set_value(
+                &A,
+                i,
+                j,
+                get_value(
+                    X,
+                    i,
+                    j
+                )
+            );
+        }
+    }
+
+
+    for (int l = 1;
+         l <= nn->L;
+         l++) {
+
+        Matrix Z =
+            create_matrix(
+                nn->neurons[l],
+                samples
+            );
+
+
+        Matrix next_A =
+            create_matrix(
+                nn->neurons[l],
+                samples
+            );
+
+
+        matrix_multiply(
+            &nn->W[l],
+            &A,
+            &Z
+        );
+
+
+        add_bias(
+            &Z,
+            &nn->B[l]
+        );
+
+
+        apply_activation(
+            &Z,
+            &next_A,
+            nn->activation[l]
+        );
+
+
+        free_matrix(&A);
+
+        free_matrix(&Z);
+
+        A = next_A;
+    }
+    for (int j = 0;
+         j < samples;
+         j++) {
+
+        double probability =
+            get_value(
+                &A,
+                0,
+                j
+            );
+
+
+        set_value(
+            prediction,
+            0,
+            j,
+            probability >= 0.5
+                ? 1
+                : 0
+        );
+    }
+
