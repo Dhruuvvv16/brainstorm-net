@@ -1481,3 +1481,88 @@ void shuffle_data(
 }
 
 
+void split_data(
+    Matrix *X,
+    Matrix *Y,
+    double train_ratio,
+    Matrix *X_train,
+    Matrix *Y_train,
+    Matrix *X_test,
+    Matrix *Y_test
+)
+{
+    int train_size =
+        (int)(
+            X->cols
+            *
+            train_ratio
+        );
+
+
+    int test_size =
+        X->cols
+        -
+        train_size;
+
+
+    *X_train =
+        create_matrix(
+            X->rows,
+            train_size
+        );
+
+
+    *Y_train =
+        create_matrix(
+            1,
+            train_size
+        );
+
+
+    *X_test =
+        create_matrix(
+            X->rows,
+            test_size
+        );
+
+
+    *Y_test =
+        create_matrix(
+            1,
+            test_size
+        );
+
+
+    for (int i = 0;
+         i < train_size;
+         i++) {
+
+        for (int f = 0;
+             f < X->rows;
+             f++) {
+
+            set_value(
+                X_train,
+                f,
+                i,
+                get_value(
+                    X,
+                    f,
+                    i
+                )
+            );
+        }
+
+
+        set_value(
+            Y_train,
+            0,
+            i,
+            get_value(
+                Y,
+                0,
+                i
+            )
+        );
+    }
+
