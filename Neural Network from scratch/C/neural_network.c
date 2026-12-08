@@ -1566,3 +1566,42 @@ void split_data(
         );
     }
 
+
+    for (int i = 0;
+         i < test_size;
+         i++) {
+
+        int source =
+            train_size + i;
+
+
+        for (int f = 0;
+             f < X->rows;
+             f++) {
+
+            set_value(
+                X_test,
+                f,
+                i,
+                get_value(
+                    X,
+                    f,
+                    source
+                )
+            );
+        }
+
+
+        set_value(
+            Y_test,
+            0,
+            i,
+            get_value(
+                Y,
+                0,
+                source
+            )
+        );
+    }
+}
+
