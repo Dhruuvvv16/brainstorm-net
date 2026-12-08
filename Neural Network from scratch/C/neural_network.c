@@ -1403,3 +1403,81 @@ void normalize(
         }
     }
 }
+
+void shuffle_data(
+    Matrix *X,
+    Matrix *Y
+)
+{
+    for (int i = X->cols - 1;
+         i > 0;
+         i--) {
+
+        int j =
+            rand() % (i + 1);
+
+
+        for (int feature = 0;
+             feature < X->rows;
+             feature++) {
+
+            double temp =
+                get_value(
+                    X,
+                    feature,
+                    i
+                );
+
+
+            set_value(
+                X,
+                feature,
+                i,
+                get_value(
+                    X,
+                    feature,
+                    j
+                )
+            );
+
+
+            set_value(
+                X,
+                feature,
+                j,
+                temp
+            );
+        }
+
+
+
+        double temp =
+            get_value(
+                Y,
+                0,
+                i
+            );
+
+
+        set_value(
+            Y,
+            0,
+            i,
+            get_value(
+                Y,
+                0,
+                j
+            )
+        );
+
+
+        set_value(
+            Y,
+            0,
+            j,
+            temp
+        );
+    }
+}
+
+
