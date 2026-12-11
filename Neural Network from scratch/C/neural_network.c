@@ -1715,3 +1715,49 @@ void predict(
 }
 
 
+/* ============================================================
+   ACCURACY
+   ============================================================ */
+
+double calculate_accuracy(
+    Matrix *Y,
+    Matrix *prediction
+)
+{
+    int correct = 0;
+
+
+    for (int i = 0;
+         i < Y->cols;
+         i++) {
+
+        int actual =
+            (int)get_value(
+                Y,
+                0,
+                i
+            );
+
+
+        int predicted =
+            (int)get_value(
+                prediction,
+                0,
+                i
+            );
+
+
+        if (actual == predicted)
+            correct++;
+    }
+
+
+    return
+        100.0
+        *
+        correct
+        /
+        Y->cols;
+}
+
+
