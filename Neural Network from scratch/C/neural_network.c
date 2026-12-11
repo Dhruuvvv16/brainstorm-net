@@ -1761,3 +1761,91 @@ double calculate_accuracy(
 }
 
 
+/* ============================================================
+   CONFUSION MATRIX
+   ============================================================ */
+
+void confusion_matrix(
+    Matrix *Y,
+    Matrix *prediction
+)
+{
+    int TP = 0;
+    int TN = 0;
+    int FP = 0;
+    int FN = 0;
+
+
+    for (int i = 0;
+         i < Y->cols;
+         i++) {
+
+        int actual =
+            (int)get_value(
+                Y,
+                0,
+                i
+            );
+
+
+        int predicted =
+            (int)get_value(
+                prediction,
+                0,
+                i
+            );
+
+
+        if (actual == 1 &&
+            predicted == 1)
+            TP++;
+
+        else if (
+            actual == 0 &&
+            predicted == 0
+        )
+            TN++;
+
+        else if (
+            actual == 0 &&
+            predicted == 1
+        )
+            FP++;
+
+        else if (
+            actual == 1 &&
+            predicted == 0
+        )
+            FN++;
+    }
+
+
+    printf("\n");
+    printf("==============================\n");
+    printf("      CONFUSION MATRIX\n");
+    printf("==============================\n");
+
+    printf("\n");
+    printf("                 Predicted\n");
+    printf("                  0     1\n");
+
+    printf(
+        "Actual  0      %4d  %4d\n",
+        TN,
+        FP
+    );
+
+    printf(
+        "        1      %4d  %4d\n",
+        FN,
+        TP
+    );
+
+
+    printf("\n");
+
+    printf("True Negatives : %d\n", TN);
+    printf("False Positives: %d\n", FP);
+    printf("False Negatives: %d\n", FN);
+    printf("True Positives : %d\n", TP);
+}
