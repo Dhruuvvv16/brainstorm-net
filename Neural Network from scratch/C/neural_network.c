@@ -1999,3 +1999,88 @@ int main()
            X_test.cols);
 
 
+    /*
+       =========================================
+       NETWORK CONFIGURATION
+       =========================================
+    */
+
+    int layers;
+
+
+    printf("\n");
+    printf("Enter number of layers: ");
+
+    scanf(
+        "%d",
+        &layers
+    );
+
+
+    if (
+        layers < 1 ||
+        layers > MAX_LAYERS
+    ) {
+
+        printf(
+            "Layers must be between 1 and %d.\n",
+            MAX_LAYERS
+        );
+
+        return 1;
+    }
+
+
+    /*
+       neurons[0] = input features
+    */
+
+    int neurons[MAX_LAYERS + 1];
+
+
+    neurons[0] =
+        features;
+
+
+    char activation_storage
+        [MAX_LAYERS + 1]
+        [MAX_ACTIVATION];
+
+
+    char *activations
+        [MAX_LAYERS + 1];
+
+
+    for (int l = 1;
+         l <= layers;
+         l++) {
+
+        printf(
+            "\nHow many neurons in layer %d: ",
+            l
+        );
+
+
+        scanf(
+            "%d",
+            &neurons[l]
+        );
+
+
+        printf(
+            "Activation for layer %d "
+            "(relu/sigmoid/tanh/leakyrelu/linear): ",
+            l
+        );
+
+
+        scanf(
+            "%31s",
+            activation_storage[l]
+        );
+
+
+        activations[l] =
+            activation_storage[l];
+    }
+
