@@ -1898,3 +1898,77 @@ void free_network(
 }
 
 
+/* ============================================================
+   MAIN
+   ============================================================ */
+
+int main()
+{
+    srand(
+        (unsigned int)time(NULL)
+    );
+
+
+    printf("\n");
+    printf("============================================\n");
+    printf("       C DEEP NEURAL NETWORK\n");
+    printf("============================================\n");
+
+
+    /*
+       =========================================
+       LOAD CSV
+       =========================================
+    */
+
+    char filename[512];
+
+
+    printf("\nEnter CSV file path: ");
+
+    scanf(
+        "%511s",
+        filename
+    );
+
+
+    Matrix X;
+    Matrix Y;
+
+    int samples;
+    int features;
+
+
+    if (
+        !load_csv(
+            filename,
+            &X,
+            &Y,
+            &samples,
+            &features
+        )
+    ) {
+
+        return 1;
+    }
+
+
+    printf("\nCSV loaded successfully.\n");
+
+    printf(
+        "Samples : %d\n",
+        samples
+    );
+
+    printf(
+        "Features: %d\n",
+        features
+    );
+
+
+
+    shuffle_data(
+        &X,
+        &Y
+    );
+
