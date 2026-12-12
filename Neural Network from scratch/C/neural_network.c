@@ -2084,3 +2084,25 @@ int main()
             activation_storage[l];
     }
 
+
+    /*
+       =========================================
+       LEARNING RATE
+       =========================================
+    */
+
+    double learning_rate;
+
+
+    printf(
+        "\nLearning rate "
+        "(recommended 0.001): "
+    );
+
+
+    scanf(
+        "%lf",
+        &learning_rate
+    );
+
+
