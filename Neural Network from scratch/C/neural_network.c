@@ -1849,3 +1849,52 @@ void confusion_matrix(
     printf("False Negatives: %d\n", FN);
     printf("True Positives : %d\n", TP);
 }
+
+
+/* ============================================================
+   FREE NETWORK
+   ============================================================ */
+
+void free_network(
+    NeuralNetwork *nn
+)
+{
+    for (int l = 1;
+         l <= nn->L;
+         l++) {
+
+        free_matrix(&nn->W[l]);
+        free_matrix(&nn->B[l]);
+
+        free_matrix(&nn->Z[l]);
+        free_matrix(&nn->A[l]);
+
+        free_matrix(&nn->VdW[l]);
+        free_matrix(&nn->VdB[l]);
+
+        free_matrix(&nn->SdW[l]);
+        free_matrix(&nn->SdB[l]);
+
+        free(
+            nn->activation[l]
+        );
+    }
+
+
+    free(nn->neurons);
+    free(nn->activation);
+
+    free(nn->W);
+    free(nn->B);
+
+    free(nn->Z);
+    free(nn->A);
+
+    free(nn->VdW);
+    free(nn->VdB);
+
+    free(nn->SdW);
+    free(nn->SdB);
+}
+
+
