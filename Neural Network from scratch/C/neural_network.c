@@ -1972,3 +1972,30 @@ int main()
         &Y
     );
 
+    normalize(&X);
+    Matrix X_train;
+    Matrix Y_train;
+
+    Matrix X_test;
+    Matrix Y_test;
+
+
+    split_data(
+        &X,
+        &Y,
+        0.80,
+        &X_train,
+        &Y_train,
+        &X_test,
+        &Y_test
+    );
+
+
+    printf("\n");
+    printf("Training samples: %d\n",
+           X_train.cols);
+
+    printf("Testing samples : %d\n",
+           X_test.cols);
+
+
