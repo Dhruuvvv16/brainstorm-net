@@ -2145,3 +2145,61 @@ int main()
         learning_rate
     );
 
+
+    /*
+       =========================================
+       TRAIN
+       =========================================
+    */
+
+    printf("\n");
+    printf("============================================\n");
+    printf("               TRAINING\n");
+    printf("============================================\n");
+
+
+    for (int epoch = 0;
+         epoch < epochs;
+         epoch++) {
+
+
+        /*
+           Forward
+        */
+
+        forward(
+            &nn,
+            &X_train
+        );
+
+
+        /*
+           Backpropagation + Adam
+        */
+
+        double cost =
+            backward(
+                &nn,
+                &Y_train
+            );
+
+
+        /*
+           Print every 100 epochs
+        */
+
+        if (
+            epoch % 100 == 0 ||
+            epoch == epochs - 1
+        ) {
+
+            printf(
+                "Epoch %5d / %5d    Loss: %.8f\n",
+                epoch + 1,
+                epochs,
+                cost
+            );
+        }
+    }
+
+
