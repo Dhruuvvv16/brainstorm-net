@@ -2262,3 +2262,30 @@ int main()
         &prediction
     );
 
+
+    /*
+       =========================================
+       CLEANUP
+       =========================================
+    */
+
+    free_matrix(&X);
+    free_matrix(&Y);
+
+    free_matrix(&X_train);
+    free_matrix(&Y_train);
+
+    free_matrix(&X_test);
+    free_matrix(&Y_test);
+
+    free_matrix(&prediction);
+
+    free_network(&nn);
+
+
+    printf("\n");
+    printf("Program finished.\n");
+
+
+    return 0;
+}
