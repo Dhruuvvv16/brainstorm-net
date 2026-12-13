@@ -2225,3 +2225,28 @@ int main()
         &prediction
     );
 
+
+    /*
+       =========================================
+       ACCURACY
+       =========================================
+    */
+
+    double accuracy =
+        calculate_accuracy(
+            &Y_test,
+            &prediction
+        );
+
+
+    printf("\n");
+    printf("============================================\n");
+    printf("             MODEL RESULTS\n");
+    printf("============================================\n");
+
+
+    printf(
+        "\nTest Accuracy: %.2f%%\n",
+        accuracy
+    );
+
