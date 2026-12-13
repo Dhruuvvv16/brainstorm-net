@@ -2250,3 +2250,15 @@ int main()
         accuracy
     );
 
+
+    /*
+       =========================================
+       CONFUSION MATRIX
+       =========================================
+    */
+
+    confusion_matrix(
+        &Y_test,
+        &prediction
+    );
+
