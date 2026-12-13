@@ -2203,3 +2203,25 @@ int main()
     }
 
 
+    /*
+       =========================================
+       TEST
+       =========================================
+    */
+
+    Matrix prediction;
+
+
+    prediction =
+        create_matrix(
+            1,
+            X_test.cols
+        );
+
+
+    predict(
+        &nn,
+        &X_test,
+        &prediction
+    );
+
