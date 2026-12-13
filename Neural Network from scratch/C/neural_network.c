@@ -2126,3 +2126,22 @@ int main()
     );
 
 
+    /*
+       =========================================
+       INITIALIZE NETWORK
+       =========================================
+    */
+
+    NeuralNetwork nn;
+
+
+    initialize_network(
+        &nn,
+        features,
+        layers,
+        neurons,
+        activations,
+        X_train.cols,
+        learning_rate
+    );
+
