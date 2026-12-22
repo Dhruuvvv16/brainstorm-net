@@ -6,3 +6,6 @@ if not camera.isOpened():
     print("Error: Unable to access webcam.")
     exit()
 
+print("VisionLab started successfully!")
+print("Press Q to exit.")
+
