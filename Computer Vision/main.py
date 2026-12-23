@@ -9,3 +9,10 @@ if not camera.isOpened():
 print("VisionLab started successfully!")
 print("Press Q to exit.")
 
+try:
+
+    while True:
+
+        success, frame = camera.read()
+
+finally:
