@@ -19,4 +19,6 @@ try:
             print("Error: Unable to read camera.")
             break
 
+        frame = cv2.flip(frame, 1)
+
 finally:
