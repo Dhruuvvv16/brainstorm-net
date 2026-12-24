@@ -15,4 +15,8 @@ try:
 
         success, frame = camera.read()
 
+        if not success:
+            print("Error: Unable to read camera.")
+            break
+
 finally:
