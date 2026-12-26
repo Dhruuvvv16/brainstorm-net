@@ -26,4 +26,10 @@ try:
             cv2.COLOR_BGR2GRAY
         )
 
+        blurred = cv2.GaussianBlur(
+            grayscale,
+            (7, 7),
+            0
+        )
+
 finally:
