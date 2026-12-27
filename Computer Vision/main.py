@@ -32,4 +32,10 @@ try:
             0
         )
 
+        edges = cv2.Canny(
+            blurred,
+            50,
+            150
+        )
+
 finally:
