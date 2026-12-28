@@ -38,4 +38,9 @@ try:
             150
         )
 
+        cv2.imshow(
+            "01 - Original Camera",
+            frame
+        )
+
 finally:
