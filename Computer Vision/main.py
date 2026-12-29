@@ -43,4 +43,9 @@ try:
             frame
         )
 
+        cv2.imshow(
+            "02 - Grayscale",
+            grayscale
+        )
+
 finally:
