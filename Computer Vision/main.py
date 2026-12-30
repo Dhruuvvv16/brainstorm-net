@@ -53,4 +53,9 @@ try:
             blurred
         )
 
+        cv2.imshow(
+            "04 - Edge Detection",
+            edges
+        )
+
 finally:
