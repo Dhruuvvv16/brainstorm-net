@@ -63,3 +63,8 @@ try:
 
 
 finally:
+
+    camera.release()
+    cv2.destroyAllWindows()
+
+    print("VisionLab closed successfully.")
