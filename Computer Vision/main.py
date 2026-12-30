@@ -48,4 +48,9 @@ try:
             grayscale
         )
 
+        cv2.imshow(
+            "03 - Gaussian Blur",
+            blurred
+        )
+
 finally:
